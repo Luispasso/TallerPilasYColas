@@ -6,12 +6,13 @@ public class Principal{
         Boolean continuar = true;
         int opc;
         Menus m = new Menus();
+        Validaciones v = new Validaciones();
         System.out.println("BIENVENIDO");
         while (continuar) {
             System.out.println();
             System.out.println("INGRESE EL NUMERO DEL PUNTO DEL TALLER QUE QUE QUIERE EJECUTAR DE 1 - 16");
             System.out.println("INGRESE 0 SI QUIERE FINALIZAR EL PROGRAMA");
-            opc = sc.nextInt();
+            opc = v.ValidarEntero(sc);
             switch (opc) {
                 case 1:
                     m.Punto1();

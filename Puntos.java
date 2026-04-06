@@ -1,0 +1,314 @@
+import java.util.LinkedList;
+import java.util.Queue;
+import java.util.Scanner;
+import java.util.Stack;
+
+public class Puntos{
+    
+     // PUNTO 1 
+    public Queue<Datos> Ordenar(Queue<Datos> Cola)
+    {
+        int n = Cola.size();
+        Datos[] Vector = new Datos[n];
+        Datos aux;
+        for (int i = 0; i < n; i++) {
+            Vector[i] = Cola.remove();
+        }
+    
+        for (int i = 0; i < Vector.length; i++) {
+           for (int j = i; j < Vector.length; j++) {
+
+                 if(Vector[i].getNumero() < Vector[j].getNumero())
+                    {
+                        aux = Vector[i];
+                        Vector[i] = Vector[j];
+                        Vector[j] = aux;
+                    }            
+           }
+        }
+     
+        for (int i = 0; i < Vector.length; i++) {
+            Cola.add(Vector[i]);
+        }
+         return Cola;
+    }
+
+    // PUNTO 2
+
+    public void invertir(String Cadena)
+    {
+       Stack<Datos> Pila = new Stack<>();
+        for (int i = Cadena.length() - 1; i >= 0; i--) {
+            Datos o = new Datos();
+            o.setCaracter(Cadena.charAt(i));
+            Pila.push(o);
+       }
+       System.out.println();
+       System.out.println("LA CADENA DE CARACTER ES:");
+       System.out.println(Cadena);
+       System.out.println();
+       System.out.println("LA CADENA INVERTIDA ES:");
+       for (Datos o : Pila) {
+        System.out.print(o.getCaracter());
+       }
+       System.out.println();
+       System.out.println();
+       System.out.println("LA CADENA TIENE " + Cadena.length() + " Caracteres");
+    }
+
+    // PUNTO 3
+
+    public Stack<Datos> Modificar(Stack<Datos> Pila , int n)
+    {
+        Stack<Datos> Aux = new Stack<>();
+        
+       for (Datos o : Pila) {
+            
+        if(n == 2)
+        {
+            if(o.getNumero() < 0)
+            {
+                o.setNumero(0);
+            }
+        }
+        else if(n == 3)
+        {
+            if(o.getNumero() >= 8 && o.getNumero() <= 20)
+            {
+                o.setNumero(50);
+            }
+        }
+        else
+        {
+            if(o.getNumero() > 60 && o.getNumero() < 62)
+            {
+                o.setNumero(100);
+            }
+        }
+       } 
+        return Pila;
+    }
+
+    // PUNTO 5
+
+    public Stack<Datos> Factorial5(Stack<Datos> Pila, Datos[][] Vector, int n)
+    {
+        MetodosG met = new MetodosG();
+        for (int i = 0; i < n; i++) {         
+            Datos o = new Datos();
+            o.setNumero(met.factorial(Vector[0][i].getNumero()));
+            Pila.push(o);
+        }
+        return Pila;
+    }
+
+    // PUNTO 6
+
+    public Stack<Datos> Punto6(Stack<Datos> Pila, int n, int m, int s)
+    {
+        MetodosG met = new MetodosG();
+            for (Datos o : Pila) {
+            if(s == 1)
+            {
+            o.setNum(met.Promedio(o.getNumero(), m));
+            }
+            else
+            {
+            o.setNum(met.Raiz(o.getNumero(), 1.0, 2));
+            }
+        }
+   
+        
+
+         if(s == 1)
+            {
+              System.out.println("SUMA   PROMEDIO");
+            }
+            else
+            {
+                System.out.println("SUMA   RAIZ_CUADRADA");
+            }
+        for (Datos o : Pila) {
+        System.out.printf(o.getNumero() + "      " + "%.1f", o.getNum());
+        System.out.println();
+        }
+
+        return Pila;   
+    }
+    
+    // PUNTO 7
+
+    public Stack<Datos> Punto7(Stack<Datos> Pila, int opc)
+    {
+        MetodosG met = new MetodosG();
+       int con = 0;
+        for (Datos o : Pila) {
+               if(opc == 2)
+               {
+                  if(o.getNumero() < 0)
+                  {
+                  o.setNum(met.Raiz((o.getNumero() * -1), 1.0,3));
+                  }
+               }
+               else if(opc == 3)
+               {
+                    if(o.getNumero() > 20 && o.getNumero() < 80)
+                    {
+                        con++;
+                    }
+               }
+               else if(opc == 4)
+               {
+                 if(o.getNumero() > 0)
+                 {
+                    con++;
+                 }
+               }
+               else
+               {
+                if(o.getNumero() > 80 && o.getNumero() < 200)
+                {
+                    con = con + o.getNumero();
+                }
+               }        
+        }
+        
+        System.out.println();
+        System.out.println("RESULTADOS");
+        if(opc == 2)
+        {
+         System.out.println("NUMERO    CUBO");
+            for (Datos o : Pila) {
+                
+                if(o.getNum() != 0)
+                {
+                 System.out.printf(o.getNumero() + "      " + "%.1f", (o.getNum() * -1));
+                 System.out.println();
+                }
+            }
+        }
+        else
+        {
+         System.out.println(con);
+        }
+        System.out.println();
+
+        return Pila;    
+    }
+
+    // PUNTO 8
+
+    public Datos[][] Modificar0(Datos[][] m)
+    {
+        for (int i = 0; i < m.length; i++) {
+            for (int j = 0; j < m.length; j++) {
+                if(m[i][j].getNumero() < 0)
+                {
+                    m[i][j].setNumero(0);
+                }
+            }
+        }
+        return m;
+    }
+
+   public Queue<Datos> Punto8_1(Queue<Datos> Cola, Datos[][] m1, Datos[][] m2, int n)  
+   {
+    MetodosG met = new MetodosG();
+    Datos[] Vector = new Datos[n * n];
+    int l = Cola.size();
+    for (int i = 0; i < l; i++) {
+        Cola.remove();
+    }
+
+    Vector = met.MultiplicarM(m1, m2, Vector, n, n, n);
+    for (int i = 0; i < Vector.length; i++) {
+        Cola.add(Vector[i]);
+    }
+    return Cola;
+   }
+
+   public void Media(Datos[][] m1, Datos[][] m2, int opc, int n)
+   {
+       int con1 = 0, con2 = 0;
+       MetodosG  met = new MetodosG();
+       for (int i = 0; i < m1.length; i++) {
+        for (int j = 0; j < m1.length; j++) {
+            con1 = con1 + m1[i][j].getNumero();
+        }
+       }
+
+       for (int i = 0; i < m1.length; i++) {
+        for (int j = 0; j < m1.length; j++) {
+            con2 = con2 + m2[i][j].getNumero();
+        }
+       }
+       
+       double media1, media2;
+       media1 = met.Promedio(con1, n * n);
+       media2 = met.Promedio(con2, n * n);
+
+       if(opc == 2)
+       {
+          System.out.printf("LA MEDIA DE LA MATRIZ A ES: " + "%.1f", media1);
+          System.out.println();
+          System.out.printf("LA MEDIA DE LA MATRIZ B ES: " + "%.1f", media2);
+          System.out.println();
+          char con = 'A';
+          if(media1 < media2)
+          {
+            con = 'B';
+          }
+          System.out.println("LA MATRIZ QUE TIENE LA MEDIA MAYOR ES LA MATRIZ " + con);
+       }
+       else{
+        int fac1, fac2;
+        fac1 = (int)media1;
+        fac2 = (int)media2;
+
+        fac1 = met.factorial(fac1);
+        fac2 = met.factorial(fac2);
+        
+        System.out.println("EL FACTORIAL DE LA MEDIA DE LA MATRIZ A ES: "  + fac1);
+        System.out.println("EL FACTORIAL DE LA MEDIA DE LA MATRIZ B ES: "  + fac2); 
+       }
+   }
+
+   // PUNTO 9
+
+   public Queue<Datos> PyP(Stack<Datos> Pila, Queue<Datos> Cola, int opc, int n)
+   {
+        if(n == 0)
+        {
+        int l = Cola.size();
+        for (int i = 0; i < l; i++) {
+             Cola.remove();
+        }
+
+        }
+   
+      if(opc == 3)
+      {
+          for (Datos o : Cola) {
+               if((o.getNumero() % 2) == 0)
+               {
+                 Datos P = new Datos();
+                 P.setNumero(o.getNumero());
+                 Cola.add(P);
+               }
+          }
+      }
+      else
+      {
+          for (Datos o : Cola) {
+            if((o.getNumero() % 2) != 0)
+            {
+                Datos P = new Datos();
+                P.setNumero(o.getNumero());
+                Cola.add(P);
+            }
+          }
+      }
+      
+      return Cola;
+   }
+}
