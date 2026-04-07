@@ -515,4 +515,21 @@ public class Puntos{
     }
     return Cola;
    }
+
+   // PUNTO 16
+   
+    public Queue<Datos> Ordenar14(Queue<Datos> Cola, Stack<Datos> Pila, int opc)
+    {
+        MetodosG met = new MetodosG();
+        if(opc == 2)
+        {
+            for (Datos o : Pila) {
+                Datos p = new Datos();
+                p.setNumero(met.factorial(o.getNumero()));
+                Cola.add(p);
+            }
+        }
+        return Cola;
+    }
+
 }

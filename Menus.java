@@ -555,7 +555,55 @@ public class Menus {
     }
 
      public static void Punto16()
-    {
-         System.out.println("DISPONIBLE PRONTO!!");
+    {   
+     Scanner sc = new Scanner(System.in); 
+     Puntos p = new Puntos();
+     MetodosG met = new MetodosG();
+     Validaciones v = new Validaciones();System.out.println("BIENVENIDO AL PUNTO 16");
+     Stack<Datos> Pila = new Stack<>();
+     Queue<Datos> Cola = new LinkedList<>();
+     boolean continuar = true;
+     while (continuar) {
+          System.out.println();
+          System.out.println("ELIJA UNA OPCIÓN");
+          System.out.println("1. INGRESAR NUEVO NUMERO A LA PILA");
+          System.out.println("2. VER EL FACTORIAL DE CADA ELEMENTO");
+          System.out.println("3. ORDENAR DE MAYOR A MENOR");
+          System.out.println("4. VER LA SERIE DE FIBONACCI DE CADA ELEMENTO");
+          System.out.println("5. VER LA RAIZ CUADRADA DE CADA ELEMENTO");
+          System.out.println("6. VER EL CUBO DE LOS NUMEROS NEGATIVOS");
+          System.out.println("7. SALIR");
+          int opc = v.ValidarEntero(sc);
+
+          switch (opc) {
+               case 1:
+                    Pila = met.LlenarPila(Pila, 0);
+                    System.out.println("DATOS INGRESADOS");
+                    met.ImprimaPila(Pila);
+                    break;
+               case 2:
+                    
+                    break;
+               case 3:
+                    
+                    break;
+               case 4:
+                    
+                    break;
+               case 5:
+                    
+                    break;
+               case 6:
+                    
+                    break;
+               case 7:
+                    System.out.println("GRACIAS");
+                     continuar = false;
+                    break;
+               default:
+                     System.out.println("OPCIÓN INVALIDA");
+                    break;
+          }
+     }
     }
 }
