@@ -88,7 +88,42 @@ public class Puntos{
        } 
         return Pila;
     }
-
+    // PUNTO 4
+    
+     public Stack<Datos> Punto4(Stack<Datos> Pila)
+     {
+        Scanner sc = new Scanner(System.in);
+        MetodosG met = new MetodosG();
+        if(Pila.isEmpty())
+        {
+           System.out.println("PILA VACIA, POR FAVOR LLENE LA PILA");
+           Pila = met.LlenarPila(Pila, 1);
+        }
+        else{
+            boolean continuar = true;
+            while (continuar) {
+            System.out.println("POR FAVOR INGRESE EL DATO QUE DESEA BUSCAR");
+            char buscar = sc.next().charAt(0);
+            int con = 0, sw = 1;
+             for (Datos o : Pila) {
+                con++;
+                if(o.getCaracter() == buscar)
+                {
+                    System.out.println("DATO ENCONTRADO EN LA POSICÓN " + con);
+                    continuar = false;
+                    sw = 0;
+                }
+             }
+            
+             if(sw == 1)
+             {
+                System.out.println("DATO NO ENCONTRADO");
+             }
+            }
+        }
+        return Pila;
+     }
+    
     // PUNTO 5
 
     public Stack<Datos> Factorial5(Stack<Datos> Pila, Datos[][] Vector, int n)
@@ -147,7 +182,7 @@ public class Puntos{
                {
                   if(o.getNumero() < 0)
                   {
-                  o.setNum(met.Raiz((o.getNumero() * -1), 1.0,3));
+                  o.setNum(met.Raiz((o.getNumero() * -1), 9.0,3));
                   }
                }
                else if(opc == 3)
@@ -275,9 +310,9 @@ public class Puntos{
 
    // PUNTO 9
 
-   public Queue<Datos> PyP(Stack<Datos> Pila, Queue<Datos> Cola, int opc, int n)
+       public Queue<Datos> PyP(Stack<Datos> Pila, Queue<Datos> Cola, int opc, int n)
    {
-        if(n == 0)
+        if(n == 1)
         {
         int l = Cola.size();
         for (int i = 0; i < l; i++) {
@@ -286,29 +321,110 @@ public class Puntos{
 
         }
    
-      if(opc == 3)
-      {
-          for (Datos o : Cola) {
-               if((o.getNumero() % 2) == 0)
+          for (Datos o : Pila) {
+             if(opc == 3)
+             {
+                if((o.getNumero() % 2) == 0)
                {
                  Datos P = new Datos();
                  P.setNumero(o.getNumero());
                  Cola.add(P);
                }
-          }
-      }
-      else
-      {
-          for (Datos o : Cola) {
-            if((o.getNumero() % 2) != 0)
-            {
+             }
+            else
+             {
+                if((o.getNumero() % 2) != 0)
+                {
                 Datos P = new Datos();
                 P.setNumero(o.getNumero());
                 Cola.add(P);
-            }
+                }
+             }
+              
           }
-      }
+      
       
       return Cola;
+   }
+
+   // PUNTO 12
+   public Queue<Datos> Punto9(Datos[][] Matriz, Queue<Datos> Cola, int opc)
+   {
+    int l = Cola.size();
+    for (int i = 0; i < l; i++) {
+        Cola.remove();
+    }
+    
+    for (int i = 0; i < Matriz.length; i++) {
+        for (int j = 0; j < Matriz.length; j++) {
+            if(opc == 1)
+            {
+               if(((i + j) % 2) != 0)
+               {
+                Cola.add(Matriz[i][j]);
+               }
+            }
+            else
+            {
+                if(((i + j) % 2) == 0)
+               {
+                Cola.add(Matriz[i][j]);
+               }
+            }
+        }
+    }
+    return Cola;
+   }
+
+   // PUNTO 13
+
+   public void Punto13(Stack<Datos> Pila, Datos[][] Matriz, int n, int m){
+    MetodosG met = new MetodosG();
+    Queue<Datos> Cola = new LinkedList<>();
+    double Promedio;
+    
+    int l = Cola.size();
+    for (int i = 0; i < l; i++) {
+        Cola.remove();
+    }
+
+    int Suma = 0, s = Pila.size();
+    for (Datos o : Pila) {
+        Suma = o.getNumero() + Suma;
+    }
+    Promedio = met.Promedio(Suma, s);
+    System.out.println("EL PROMEDIO ANTES DE LA MULTIPLICACIÓN ES DE: " + Promedio);
+     
+   for (Datos o : Pila) {
+    int multiplicacion = 0;
+     for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+         multiplicacion = multiplicacion + (o.getNumero() * Matriz[i][j].getNumero());
+        }
+    }
+    
+    if(multiplicacion > 1000)
+    {
+        multiplicacion = 1000;
+    }
+    else if(multiplicacion > 490 && multiplicacion < 500)
+    {
+        multiplicacion = 500;
+    }
+
+    Datos p = new Datos();
+    p.setNumero(multiplicacion);
+    Cola.add(p);
+    }
+    
+    System.out.println("ESTE ES EL RESULTADO DE LA MUMLTIPLICACIÓN");
+    met.ImprimaCola(Cola);
+    int Suma2 = 0;
+    for (Datos o : Cola) {
+        Suma2 = Suma2 + o.getNumero();
+    }
+    Promedio = met.Promedio(Suma2, s);
+    System.out.println("EL PROMEDIO DESPUES DE LA MULTIPLICACIÓN ES DE: " + Promedio);
+
    }
 }

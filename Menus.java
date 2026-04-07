@@ -99,7 +99,7 @@ public class Menus {
 
              switch (opc) {
                case 1:
-                    Pila = met.LlenarPila(Pila);
+                    Pila = met.LlenarPila(Pila,0);
                     System.out.println();
                     System.out.println("ESTOS SON LOS DATOS REGISTRADOS:");
                     met.ImprimaPila(Pila);
@@ -131,7 +131,37 @@ public class Menus {
 
      public static void Punto4()
     {
-         System.out.println("DISPONIBLE PRONTO!!");
+     Scanner sc = new Scanner(System.in);
+     Puntos p = new Puntos();
+     MetodosG met = new MetodosG();
+     Validaciones v = new Validaciones();
+     System.out.println("BIENVENIDO AL PUNTO 4");
+     boolean continuar = true;
+     Stack<Datos> Pila = new Stack<>();
+     while (continuar) {
+          System.out.println();
+          System.out.println("ELIJA UNA OPCIÓN");
+          System.out.println("1. INGRESAR NUEVO DATO");
+          System.out.println("2. BUSCAR DATO");
+          System.out.println("3. SALIR");
+          int opc = v. ValidarEntero(sc);
+
+          switch (opc) {
+               case 1:
+                    Pila = met.LlenarPila(Pila, 1);
+                    break;
+               case 2:
+                    Pila = p.Punto4(Pila);
+                    break;
+               case 3:
+                    System.out.println("GRACIAS!!");
+                    continuar = false;
+                    break;
+               default:
+                    System.out.println("OPCIÓN INVALIDA");
+                    break;
+          }
+     }
     }
 
      public static void Punto5()
@@ -225,7 +255,7 @@ public class Menus {
 
           switch (opc) {
                case 1:
-                    Pila = met.LlenarPila(Pila);
+                    Pila = met.LlenarPila(Pila,0);
                     System.out.println("ESTOS SON LOS DATOS REGISTRADOS:");
                     met.ImprimaPila(Pila);
                     break;
@@ -314,7 +344,6 @@ public class Menus {
      Stack<Datos> Pila2 = new Stack<>();
      Queue<Datos> Par = new LinkedList<>();
      Queue<Datos> Impar = new LinkedList<>();
-     int mod = 4 % 2;
      boolean continuar = true;
      while (continuar) {
             System.out.println();
@@ -328,12 +357,12 @@ public class Menus {
 
             switch (opc) {
                case 1:
-                    Pila1 = met.LlenarPila(Pila1);
+                    Pila1 = met.LlenarPila(Pila1,0);
                     System.out.println("DATOS REGISTRADOS DE LA PILA 1");
                     met.ImprimaPila(Pila1);
                     break;
                case 2:
-                    Pila2 = met.LlenarPila(Pila2);
+                    Pila2 = met.LlenarPila(Pila2,0);
                     System.out.println("DATOS REGISTRADOS DE LA PILA 2");
                     met.ImprimaPila(Pila2);
                     break;
@@ -371,12 +400,86 @@ public class Menus {
 
      public static void Punto12()
     {
-         System.out.println("DISPONIBLE PRONTO!!");
+       Scanner sc = new Scanner(System.in); 
+       Puntos p = new Puntos();
+       MetodosG met = new MetodosG();
+       Validaciones v = new Validaciones();
+       System.out.println("BIENVENIDO AL PUNTO 12");
+       System.out.println("INGRESE EL TAMAÑO DE LA MATRIZ N * N");
+       int n = v.ValidarEntero(sc);
+       Datos[][] matriz = new Datos[n][n];
+       matriz = met.LlenarMatriz(matriz, n, n);
+       Queue<Datos> Cola = new LinkedList<>();
+       boolean continuar = true;
+       while (continuar) {
+          System.out.println();
+          System.out.println("ELIJA UNA OPCIÓN");
+          System.out.println("1. VER LOS DATOS DE LAS POSICIÓNES IMPARES");
+          System.out.println("2. VER LOS DATOS DE LAS POSICIÓNES PARES");
+          System.out.println("3. SALIR");
+          int opc = v.ValidarEntero(sc);
+        switch (opc) {
+          case 1:
+               Cola = p.Punto9(matriz, Cola, opc);
+               met.ImprimaCola(Cola);
+               break;
+          case 2:
+               Cola = p.Punto9(matriz, Cola, opc);
+               met.ImprimaCola(Cola);
+               break;
+          case 3:
+                System.out.println("GRACIAS!!");
+                continuar = false;
+               break;
+          default:
+               System.out.println("OPCIÓN INVALIDA");
+               break;
+        }
+       }
     }
 
      public static void Punto13()
     {
-         System.out.println("DISPONIBLE PRONTO!!");
+       Scanner sc = new Scanner(System.in); 
+       Puntos p = new Puntos();
+       MetodosG met = new MetodosG();
+       Validaciones v = new Validaciones();
+     System.out.println("BIENVENIDO AL PUNTO 13 ");
+     System.out.println("INGRESE EL TAMAÑODE LA MATRIZ N * M");
+     System.out.println("INGRESE N ");
+     int n = v.ValidarEntero(sc);
+     System.out.println("INGRESE M");
+     int m = v.ValidarEntero(sc);
+     System.out.println("INGRESE LOS DATOS DE LA MATRIZ");
+     Datos[][] Matriz = new Datos[n][m];
+     Stack<Datos> Pila = new Stack<>();
+     Matriz = met.LlenarMatriz(Matriz, n, m);
+     boolean continuar = true;
+     
+     while (continuar) {
+          System.out.println();
+          System.out.println("ELIJA UNA OPCIÓN");
+          System.out.println("1. REGISTRAR NÚMERO EN LA PILA");
+          System.out.println("2. REALIZAR LA MULTIPLICACIÓN Y VER LOS PROMEDIO");
+          System.out.println("3. SALIR");
+          int opc = v.ValidarEntero(sc);
+
+          switch (opc) {
+               case 1:
+                    Pila = met.LlenarPila(Pila, 0);
+                    break;
+               case 2 :
+                    p.Punto13(Pila, Matriz, n, m);
+                    break;
+               case 3:
+                    System.out.println("GRACIAS!!");
+                    continuar = false;
+                    break;
+               default:
+                    System.out.println("OPCIÓN INVALIDA");
+                    break;
+          }
+     }
     }
 
      public static void Punto14()

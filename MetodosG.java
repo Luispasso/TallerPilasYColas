@@ -22,8 +22,8 @@ public class MetodosG {
         return M;
     }
       
-    // 1, 7
-    public Stack<Datos> LlenarPila(Stack<Datos> Pila){
+    // 1, 7, 9, 13
+    public Stack<Datos> LlenarPila(Stack<Datos> Pila, int sw){
         int n = Pila.size();
         Scanner sc = new Scanner(System.in);
         Validaciones v = new Validaciones();
@@ -34,7 +34,14 @@ public class MetodosG {
         while (continuar) {
             System.out.println("INGRESE EL NUMERO N° " + con);
             Datos o = new Datos();
+            if(sw == 1)
+            {
+            o.setCaracter(sc.next().charAt(0));
+            }
+            else
+            {
             o.setNumero(v.ValidarEntero(sc));
+            }
             Pila.push(o);
 
             System.out.println("¿DESEA INGRESAR OTRO DATO?");
