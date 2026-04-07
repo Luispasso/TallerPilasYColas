@@ -4,34 +4,7 @@ import java.util.Scanner;
 import java.util.Stack;
 
 public class Puntos{
-    
-     // PUNTO 1 
-    public Queue<Datos> Ordenar(Queue<Datos> Cola)
-    {
-        int n = Cola.size();
-        Datos[] Vector = new Datos[n];
-        Datos aux;
-        for (int i = 0; i < n; i++) {
-            Vector[i] = Cola.remove();
-        }
-    
-        for (int i = 0; i < Vector.length; i++) {
-           for (int j = i; j < Vector.length; j++) {
 
-                 if(Vector[i].getNumero() < Vector[j].getNumero())
-                    {
-                        aux = Vector[i];
-                        Vector[i] = Vector[j];
-                        Vector[j] = aux;
-                    }            
-           }
-        }
-     
-        for (int i = 0; i < Vector.length; i++) {
-            Cola.add(Vector[i]);
-        }
-         return Cola;
-    }
 
     // PUNTO 2
 
@@ -426,5 +399,120 @@ public class Puntos{
     Promedio = met.Promedio(Suma2, s);
     System.out.println("EL PROMEDIO DESPUES DE LA MULTIPLICACIÓN ES DE: " + Promedio);
 
+   }
+
+   // PUNTO 14
+
+   public Queue<Datos> Ordenar14(Queue<Datos> Cola, Stack<Datos> Pila, int sw, int sw1)
+   {
+     MetodosG met = new MetodosG();
+    if(sw1 == 1)
+      {
+        int l = Cola.size();
+        for (int i = 0; i < l; i++) {
+        Cola.remove();
+        }
+      }
+     
+      
+      for (Datos o : Pila) {
+        int s = 0;
+        for (Datos p : Cola) {
+            if(o.getNumero() == p.getNumero())
+            {
+                s = 1;
+            }
+        }
+        if(s == 0){
+            Datos k = new Datos();
+            k.setNumero(o.getNumero());
+            Cola.add(k);
+        }
+      }
+
+      // ORDENAR
+      if(sw == 1)
+      {
+        Cola = met.Ordenar(Cola);
+      }
+
+     return Cola;
+   }
+
+   public Queue<Datos> Punto14(Queue<Datos> Cola, Stack<Datos> Pila1, Stack<Datos> Pila2, Stack<Datos> Pila3,int opc)
+   {
+    int l = Cola.size();
+        for (int i = 0; i < l; i++) {
+        Cola.remove();
+        }
+    int con1 = 0, con2 = 0, con3 = 0;
+     
+    for (Datos o : Pila1) {
+        con1 += o.getNumero();
+    }
+
+    for (Datos o : Pila2) {
+        con2 += o.getNumero();
+    }
+
+    for (Datos o : Pila3) {
+        con3 += o.getNumero();
+    }
+
+    if(opc == 5)
+    {
+      if(con1 > con2 && con1 > con3)
+      {
+        for (Datos o : Pila1) {
+            Cola.add(o);
+        }
+        System.out.println();
+        System.out.println("LA PILA QUE TIENE LA SUMA MAYOR ES LA PILA 1");
+      }
+      else if(con2 > con1 && con2 > con3)
+      {
+           for (Datos o : Pila2) {
+            Cola.add(o);
+        }    
+        System.out.println();
+        System.out.println("LA PILA QUE TIENE LA SUMA MAYOR ES LA PILA 2");
+      }
+      else
+      {
+           for (Datos o : Pila3) {
+            Cola.add(o);
+        }
+        System.out.println();
+        System.out.println("LA PILA QUE TIENE LA SUMA MAYOR ES LA PILA 3");
+      }
+    }
+    else
+    {
+       if(con1 < con2 && con1 < con3)
+      {
+        for (Datos o : Pila1) {
+            Cola.add(o);
+        }
+        System.out.println();
+        System.out.println("LA PILA QUE TIENE LA SUMA MENOR ES LA PILA 1");
+      }
+      else if(con2 < con1 && con2 < con3)
+      {
+           for (Datos o : Pila2) {
+            Cola.add(o);
+        }    
+        System.out.println();
+        System.out.println("LA PILA QUE TIENE LA SUMA MENOR ES LA PILA 2");
+      }
+      else
+      {
+           for (Datos o : Pila3) {
+            Cola.add(o);
+        }
+        System.out.println();
+        System.out.println("LA PILA QUE TIENE LA SUMA MENOR ES LA PILA 3");
+      }
+    }
+    return Cola;
    }
 }

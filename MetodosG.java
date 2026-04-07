@@ -22,7 +22,7 @@ public class MetodosG {
         return M;
     }
       
-    // 1, 7, 9, 13
+    // 1, 7, 9, 13, 14
     public Stack<Datos> LlenarPila(Stack<Datos> Pila, int sw){
         int n = Pila.size();
         Scanner sc = new Scanner(System.in);
@@ -177,6 +177,33 @@ public class MetodosG {
             con1++;
         }
         return Vector;
+    }
+     // 1, 14.1
+       public Queue<Datos> Ordenar(Queue<Datos> Cola)
+    {
+        int n = Cola.size();
+        Datos[] Vector = new Datos[n];
+        Datos aux;
+        for (int i = 0; i < n; i++) {
+            Vector[i] = Cola.remove();
+        }
+    
+        for (int i = 0; i < Vector.length; i++) {
+           for (int j = i; j < Vector.length; j++) {
+
+                 if(Vector[i].getNumero() < Vector[j].getNumero())
+                    {
+                        aux = Vector[i];
+                        Vector[i] = Vector[j];
+                        Vector[j] = aux;
+                    }            
+           }
+        }
+     
+        for (int i = 0; i < Vector.length; i++) {
+            Cola.add(Vector[i]);
+        }
+         return Cola;
     }
 
     public void ImprimaPila(Stack<Datos> pila){

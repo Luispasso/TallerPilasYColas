@@ -50,7 +50,7 @@ public class Menus {
                     break;
                 case 4:
                     Cola = met.CSumaFYC(Cola, M, n, n, 1);
-                    Cola = p.Ordenar(Cola);
+                    Cola = met.Ordenar(Cola);
                     System.out.println("RESULTADOS");
                     met.ImprimaCola(Cola);
                     break;
@@ -484,7 +484,69 @@ public class Menus {
 
      public static void Punto14()
     {
-         System.out.println("DISPONIBLE PRONTO!!");
+       Scanner sc = new Scanner(System.in); 
+       Puntos p = new Puntos();
+       MetodosG met = new MetodosG();
+       Validaciones v = new Validaciones();
+       System.out.println("BIENVENIDO AL PUNTO 14");
+       Stack<Datos> Pila1 = new Stack<>();
+       Stack<Datos> Pila2 = new Stack<>();
+       Stack<Datos> Pila3 = new Stack<>();
+       Queue<Datos> Cola = new LinkedList<>();
+       boolean continuar = true;
+       while (continuar) {
+           System.out.println();
+           System.out.println("ELIJA UNA OPCIÓN");
+           System.out.println("1. INGRESAR NUMERO A LA PRIMERA PILA");
+           System.out.println("2. INGRESAR NUMERO A LA SEGUNDA PILA");
+           System.out.println("3. INGRESAR NUMERO A LA TERCERA PILA");
+           System.out.println("4. ORDENAR LAS PILAS EN UNA COLA");
+           System.out.println("5. VER LA PILA CON LA SUMA MAYOR");
+           System.out.println("6. VER LA PILA CON LA SUMA MENOR");
+           System.out.println("7. SALIR");
+           int opc = v.ValidarEntero(sc);
+
+           switch (opc) {
+               case 1:
+                    Pila1 = met.LlenarPila(Pila1, 0);
+                    System.out.println("ESTOS SON LOS DATOS ACTUALIZADOS");
+                    met.ImprimaPila(Pila1);
+                    break;
+               case 2:
+                    Pila2 = met.LlenarPila(Pila2, 0);
+                    System.out.println("ESTOS SON LOS DATOS ACTUALIZADOS");
+                    met.ImprimaPila(Pila2);
+                    break;
+               case 3:
+                    Pila3 = met.LlenarPila(Pila3, 0);
+                    System.out.println("ESTOS SON LOS DATOS ACTUALIZADOS");
+                    met.ImprimaPila(Pila3);
+                    break;
+               case 4:
+                    Cola = p.Ordenar14(Cola, Pila1, 0, 1);
+                    Cola = p.Ordenar14(Cola, Pila2, 0,0);
+                    Cola = p.Ordenar14(Cola, Pila3, 1,0);
+                    System.out.println();
+                    System.out.println("RESULTADOS");
+                    met.ImprimaCola(Cola);
+                    break;
+               case 5:
+                    Cola = p.Punto14(Cola, Pila1, Pila2, Pila3, opc);
+                    met.ImprimaCola(Cola);
+                    break;
+               case 6:
+                    Cola = p.Punto14(Cola, Pila1, Pila2, Pila3, opc);
+                    met.ImprimaCola(Cola);
+                    break;
+               case 7:
+                    System.out.println("GRACIAS!!");
+                    continuar = false;
+                    break;
+               default:
+                    System.out.println("OPCIÓN INCORRECTA");
+                    break;
+           }
+       }
     }
 
      public static void Punto15()
